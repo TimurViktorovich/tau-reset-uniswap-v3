@@ -1,0 +1,82 @@
+tau-reset-uniswap-v3/
+├── README.md
+├── pyproject.toml
+├── uv.lock                  # или poetry.lock / requirements.txt
+├── .gitignore
+├── .python-version
+├── LICENSE
+├── Makefile                 # или justfile — единые команды
+│
+├── configs/                 # все параметры экспериментов
+│   ├── base.yaml
+│   ├── calibration/
+│   │   ├── tau_1h.yaml
+│   │   ├── tau_4h.yaml
+│   │   └── tau_24h.yaml
+│   └── backtest/
+│       ├── insample_2023.yaml
+│       └── oos_2024.yaml
+│
+├── data/
+│   ├── raw/                 # скачанные данные (gitignored)
+│   ├── processed/           # очищенные (gitignored)
+│   └── README.md            # откуда качать, как получить
+│
+├── src/
+│   └── tau_reset/
+│       ├── __init__.py
+│       ├── data/
+│       │   ├── __init__.py
+│       │   ├── loaders.py       # загрузка из TheGraph / Binance / parquet
+│       │   └── cleaning.py      # очистка, ресемплинг, проверки
+│       ├── strategies/
+│       │   ├── __init__.py
+│       │   ├── base.py          # общий интерфейс (если нужно)
+│       │   ├── buy_and_hold.py
+│       │   ├── v3_passive.py
+│       │   └── tau_reset.py     # основная стратегия
+│       ├── backtest/
+│       │   ├── __init__.py
+│       │   ├── engine.py        # обёртка над fractal-defi
+│       │   └── costs.py         # газ, комиссии, проскальзывание
+│       ├── metrics/
+│       │   ├── __init__.py
+│       │   └── performance.py   # Sharpe, MDD, turnover, ...
+│       └── utils/
+│           ├── __init__.py
+│           └── logging.py
+│
+├── scripts/                 # исполняемые точки входа
+│   ├── download_data.py
+│   ├── run_backtest.py
+│   ├── run_calibration.py
+│   └── generate_figures.py
+│
+├── notebooks/               # исследовательские, НЕ воспроизводимые
+│   ├── 01_data_exploration.ipynb
+│   └── 02_parameter_sensitivity.ipynb
+│
+├── results/                 # генерируется скриптами (gitignored)
+│   ├── figures/
+│   ├── tables/
+│   └── runs/
+│       └── 2024-06-01_12-00_tau4h/
+│           ├── config.yaml      # копия использованного конфига
+│           ├── metrics.json
+│           ├── equity_curve.csv
+│           └── trades.csv
+│
+├── tests/
+│   ├── test_metrics.py
+│   ├── test_loaders.py
+│   └── test_tau_reset.py
+│
+├── docs/
+│   ├── report.pdf           # финальный whitepaper
+│   ├── report.tex           # или .md — исходник
+│   ├── references.bib
+│   └── llm_transcript.md    # требование п.14
+│
+└── .github/
+    └── workflows/
+        └── ci.yml           # линт + тесты на push

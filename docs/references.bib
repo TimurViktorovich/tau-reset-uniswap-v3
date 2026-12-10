@@ -1,9 +1,7 @@
 % ============================================================
 % References for tau-reset-uniswap-v3
-% Add entries as you read. Keep keys as: authorYEARkeyword
-% Example key: adams2021uniswapv3
+% Key format: authorYEARkeyword (e.g. fan2023strategic)
 % ============================================================
-
 % --- Core protocol docs ---
 @misc{uniswapv3whitepaper,
   author       = {Adams, Hayden and Zinsmeister, Noah and Salem, Moody and Keefer, River and Robinson, Dan},
@@ -13,13 +11,56 @@
   note         = {Accessed: 2024-06-01}
 }
 
+@misc{uniswapv3docs,
+  author       = {{Uniswap Labs}},
+  title        = {Uniswap v3 Documentation: Concentrated Liquidity and Fee Tiers},
+  year         = {2024},
+  howpublished = {\url{https://docs.uniswap.org/contracts/v3/overview}},
+  note         = {Accessed: 2026-12-09}
+}
+
 % --- Tau-reset / LP strategy papers ---
-% TODO: add arXiv 2505.15338 (tau-reset) once read.
-% TODO: add arXiv 2106.12033 (LP as options) once read.
+@inproceedings{fan2023strategic,
+  author       = {Fan, Zhou and Marmolejo-Cossio, Francisco and Moroz, Daniel and Neuder, Michael and Rao, Rithvik and Parkes, David C.},
+  title        = {Strategic Liquidity Provision in Uniswap V3},
+  booktitle    = {Proceedings of the 5th Conference on Advances in Financial Technologies (AFT 2023)},
+  series       = {LIPIcs},
+  volume       = {282},
+  pages        = {25:1--25:23},
+  year         = {2023},
+  publisher    = {Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  doi          = {10.4230/LIPIcs.AFT.2023.25},
+  howpublished = {\url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol282-aft2023/LIPIcs.AFT.2023.25/LIPIcs.AFT.2023.25.pdf}},
+  note         = {Full version: \url{https://arxiv.org/abs/2106.12033}. Accessed: 2026-12-09}
+}
+
+@article{urusov2025dynamic,
+  author       = {Urusov, Andrey and Berezovskyi, Rostislav and Krestenko, Anatoly and Kornilov, Andrei and Yanovich, Yury},
+  title        = {Dynamic Liquidity Provision in Decentralized Markets: Strategy Optimization and Performance Evaluation in Concentrated Liquidity AMMs},
+  journal      = {arXiv preprint arXiv:2505.15338},
+  year         = {2025},
+  note         = {Submitted 21 May 2025, revised 30 Mar 2026. Accessed: 2026-12-09},
+  doi          = {10.48550/arXiv.2505.15338},
+  url          = {https://arxiv.org/abs/2505.15338}
+}
+
 
 % --- Data sources ---
-% TODO: The Graph Uniswap V3 subgraph docs.
-% TODO: Binance API docs.
+@misc{thegraph_uniswapv3,
+  author       = {{The Graph}},
+  title        = {Uniswap V3 Subgraph Documentation},
+  year         = {2024},
+  howpublished = {\url{https://thegraph.com/docs/en/querying/querying-the-graph/}},
+  note         = {Used via fractal-defi UniswapV3EthereumPoolMinuteDataLoader. Accessed: 2026-12-09}
+}
+
+@misc{binance_api_klines,
+  author       = {{Binance}},
+  title        = {Binance Spot API: Kline/Candlestick Data},
+  year         = {2024},
+  howpublished = {\url{https://binance-docs.github.io/apidocs/spot/en/#kline-candlestick-data}},
+  note         = {Used in scripts/download_data.py. Accessed: 2026-12-09}
+}
 
 % --- Code ---
 @misc{fractaldefi,

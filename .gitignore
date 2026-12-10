@@ -46,6 +46,6 @@ docs/*.out
 # ===== OS =====
 .DS_Store
 Thumbs.db
-
+fractal_data/
 # ===== Environment variables =====
 .envfractal_data/ 

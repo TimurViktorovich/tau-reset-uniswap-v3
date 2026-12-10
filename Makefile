@@ -15,22 +15,26 @@ install:
 	pip install -e ".[dev]"
 
 # ---------- data ----------
-# Period is configurable; defaults match configs/base.yaml.
+# Period is configurable; defaults match the final 2024 experiment.
 START ?= 2024-01-01
-END   ?= 2024-02-01
+END   ?= 2025-01-01
 data:
 	python scripts/download_data.py --start $(START) --end $(END)
 
 # ---------- backtest ----------
-# Placeholder until scripts/run_backtest.py is implemented.
 backtest:
-	@echo "TODO: scripts/run_backtest.py"
-	@echo "Will run tau-reset + uniform V3 + passive V3 + buy & hold."
+	python scripts/run_backtest.py --strategy tau_reset --tau 1 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy tau_reset --tau 2 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy tau_reset --tau 5 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy tau_reset --tau 10 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy tau_reset --tau 20 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy tau_reset --tau 50 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy tau_reset --tau 100 --start $(START) --end $(END)
+	python scripts/run_backtest.py --strategy passive_v3 --tau 20 --start $(START) --end $(END)
 
 # ---------- figures ----------
-# Placeholder until scripts/generate_figures.py is implemented.
 figures:
-	@echo "TODO: scripts/generate_figures.py"
+	@echo "No figure generator is included yet. Use results/tables/ and docs/report.md."
 
 # ---------- tests ----------
 test:

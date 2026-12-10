@@ -7,10 +7,9 @@ data/**/*.csv
 data/**/*.parquet
 
 # ===== Results (generated) =====
-results/
-!docs/figures/*.csv
-!docs/figures/*.png
-!docs/figures/*.pdf
+results/*
+!results/tables/
+!results/figures/
 
 # ===== Python =====
 __pycache__/

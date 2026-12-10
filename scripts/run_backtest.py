@@ -10,12 +10,16 @@ from pathlib import Path
 
 import pandas as pd
 
-from fractal.core.base import Observation
-from fractal.core.entities import UniswapV3LPGlobalState
+from fractal.core.base import NamedEntity, Observation
+from fractal.core.entities import UniswapV3LPConfig, UniswapV3LPEntity, UniswapV3LPGlobalState
 from fractal.loaders.base_loader import LoaderType
 from fractal.loaders.thegraph.uniswap_v3 import (
     UniswapV3EthereumPoolHourDataLoader,
     EthereumUniswapV3Loader,
+)
+from fractal.strategies.fixed_range_liquidity_provision import (
+    FixedRangeLiquidityProvision,
+    FixedRangeLiquidityProvisionParams,
 )
 from fractal.strategies.tau_reset_strategy import TauResetParams, TauResetStrategy
 
@@ -25,10 +29,38 @@ TICKER = "ETHUSDT"
 TOKEN0_DECIMALS = 6
 TOKEN1_DECIMALS = 18
 TICK_SPACING = 10
+POOL_FEE_RATE = 0.0005
+
+
+class PoolFeeTauResetStrategy(TauResetStrategy):
+    """Tau-reset strategy configured for the target pool's 0.05% fee tier.
+
+    The installed fractal-defi TauResetStrategy currently constructs its
+    entity with the library default of 0.30%.  This subclass keeps the
+    upstream reset logic but supplies the actual ETH/USDC 0.05% fee rate.
+    """
+
+    def set_up(self):
+        self.register_entity(
+            NamedEntity(
+                entity_name="UNISWAP_V3",
+                entity=UniswapV3LPEntity(
+                    UniswapV3LPConfig(
+                        token0_decimals=self._token0_decimals,
+                        token1_decimals=self._token1_decimals,
+                        pool_fee_rate=POOL_FEE_RATE,
+                        slippage_pct=0.0,
+                        fee_model="auto",
+                        notional_side="token0",
+                    )
+                ),
+            )
+        )
 
 
 def parse_args():
     p = argparse.ArgumentParser(description="Run tau-reset backtest.")
+    p.add_argument("--strategy", choices=["tau_reset", "passive_v3"], default="tau_reset")
     p.add_argument("--tau", type=float, default=10.0, help="Range width in buckets")
     p.add_argument("--initial-balance", type=float, default=100_000.0, help="Initial capital in USD")
     p.add_argument("--start", default="2024-01-01", help="UTC start date")
@@ -106,26 +138,65 @@ def main():
     print("Building observations ...")
     observations = build_observations(pool, price)
 
-    print(f"Running TauResetStrategy (TAU={args.tau}, balance={args.initial_balance}) ...")
-    params = TauResetParams(TAU=args.tau, INITIAL_BALANCE=args.initial_balance)
-    strategy = TauResetStrategy(
-        params=params,
-        token0_decimals=TOKEN0_DECIMALS,
-        token1_decimals=TOKEN1_DECIMALS,
-        tick_spacing=TICK_SPACING,
-        debug=False,
-    )
+    if args.strategy == "tau_reset":
+        print(
+            f"Running TauResetStrategy (TAU={args.tau}, "
+            f"pool_fee={POOL_FEE_RATE:.4%}, balance={args.initial_balance}) ..."
+        )
+        params = TauResetParams(TAU=args.tau, INITIAL_BALANCE=args.initial_balance)
+        strategy = PoolFeeTauResetStrategy(
+            params=params,
+            token0_decimals=TOKEN0_DECIMALS,
+            token1_decimals=TOKEN1_DECIMALS,
+            tick_spacing=TICK_SPACING,
+            debug=False,
+        )
+    else:
+        first_price = observations[0].states["UNISWAP_V3"].price
+        multiplier = 1.0001 ** (args.tau * TICK_SPACING)
+        print(
+            f"Running passive V3 (initial TAU={args.tau}, "
+            f"range=±{(multiplier - 1):.4%}, balance={args.initial_balance}) ..."
+        )
+        params = FixedRangeLiquidityProvisionParams(
+            PRICE_LOWER=first_price / multiplier,
+            PRICE_UPPER=first_price * multiplier,
+            INITIAL_BALANCE=args.initial_balance,
+        )
+        strategy = FixedRangeLiquidityProvision(
+            params=params,
+            token0_decimals=TOKEN0_DECIMALS,
+            token1_decimals=TOKEN1_DECIMALS,
+            debug=False,
+        )
     result = strategy.run(observations)
 
     # Save results
-    out_dir = Path("results/runs") / f"tau{args.tau}_{args.start}_{args.end}"
+    run_name = (
+        f"{args.strategy}_tau{args.tau}_{args.start}_{args.end}"
+        if args.strategy == "tau_reset"
+        else f"{args.strategy}_tau{args.tau}_{args.start}_{args.end}"
+    )
+    out_dir = Path("results/runs") / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
     df = result.to_dataframe()
     df.to_csv(out_dir / "result.csv", index=False)
 
+    active = df["UNISWAP_V3_price_lower"] != 0
+    reset_count = int(
+        (
+            (df.loc[active, "UNISWAP_V3_price_lower"].diff() != 0)
+            & df.loc[active, "UNISWAP_V3_price_lower"].diff().notna()
+        ).sum()
+    )
+    metrics = result.get_default_metrics()
+    metrics_dict = metrics.__dict__ | {"reset_count": reset_count}
+    pd.Series(metrics_dict, name="value").to_json(out_dir / "metrics.json", indent=2)
+
     # Print summary
     print("\n=== Summary ===")
-    print(result.get_default_metrics())
+    print(metrics)
+    print(f"Reset count: {reset_count}")
     print("\nLast state:")
     print(df.iloc[-1])
     print(f"\nSaved to {out_dir / 'result.csv'}")

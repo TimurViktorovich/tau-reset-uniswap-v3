@@ -1,7 +1,8 @@
 # Tau-Reset Liquidity Management for Uniswap V3
 
 ## Status
-🚧 In progress. See `docs/report.pdf` for final results.
+See `docs/report.pdf` for the 4–5-page whitepaper. The full project
+requirements and reproducibility notes are in `docs/project_description.md`.
 
 ## What this is
 Backtest of a tau-reset liquidity provision strategy on the ETH/USDC 0.05%
@@ -29,7 +30,9 @@ make figures   # generate plots for the report
 ├── configs/              experiment parameters (YAML)
 ├── results/              generated artifacts (gitignored)
 ├── docs/
-│   ├── report.md         whitepaper-style report
+│   ├── report.md         short whitepaper source (4–5 content pages)
+│   ├── project_description.md
+│   │                      full requirements and reproducibility description
 │   ├── report.pdf        compiled PDF
 │   ├── references.bib    bibliography
 │   ├── llm_transcript.md LLM usage log

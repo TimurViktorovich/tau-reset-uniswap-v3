@@ -48,4 +48,4 @@ docs/*.out
 Thumbs.db
 
 # ===== Environment variables =====
-.env
+.envfractal_data/ 

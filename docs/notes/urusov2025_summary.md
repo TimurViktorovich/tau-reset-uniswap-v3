@@ -305,14 +305,7 @@ Sharpe считается:
 #### Net PnL
 
 В статье нет единой явно названной метрики `Net PnL` в стиле:
-
-$$
-\text{Net PnL}
-=
-\text{Final Equity}
--
-\text{Initial Equity}
-$$
+`Net PnL = Final Equity - Initial Equity`.
 
 Но её компоненты присутствуют:
 
@@ -329,17 +322,7 @@ $$
 
 Я бы добавил отдельную декомпозицию:
 
-$$
-\text{Net PnL}
-=
-\text{Fee Income}
--
-\text{Gas}
--
-\text{Slippage}
-+
-\Delta \text{Inventory Value}
-$$
+> **Net PnL** = `Fee Income` − `Gas` − `Slippage` + `Δ Inventory Value`
 
 И отдельно показывал:
 

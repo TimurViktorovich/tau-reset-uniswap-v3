@@ -76,9 +76,13 @@ tau-reset-uniswap-v3/
 
 Generated at runtime (gitignored):
 
+```text
+
 data/raw/ # raw downloads
 data/processed/ # cleaned parquet files
 results/runs/ # per-run result.csv and metrics.json
+
+```
     
 
 ## Data
@@ -99,10 +103,9 @@ See `docs/report.md` Section 2 for the formal description.
 
 ## References
 
-See `docs/references.bib`. Key sources:
+See [docs/references.bib](docs/references.bib). Key sources:
 
-- Fan et al. (2023), *Strategic Liquidity Provision in Uniswap V3* (AFT 2023).
-- Urusov et al. (2025), *Dynamic Liquidity Provision in Decentralized Markets*
-  (arXiv:2505.15338).
-- Uniswap V3 whitepaper.
-- `fractal-defi` library.
+- Fan et al. (2023), *Strategic Liquidity Provision in Uniswap V3* ([AFT 2023](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2023.25)).
+- Urusov et al. (2025), *Dynamic Liquidity Provision in Decentralized Markets* ([arXiv:2505.15338](https://arxiv.org/abs/2505.15338)).
+- [Uniswap V3 whitepaper](https://app.uniswap.org/whitepaper-v3.pdf).
+- [`fractal-defi`](https://github.com/Logarithm-Labs/fractal-defi) library.

@@ -27,7 +27,7 @@
 Доход от комиссий за время в диапазоне минус стоимость сбросов
 и непостоянные потери (impermanent loss). Стратегия ставит на то, что
 правило сброса захватывает больше комиссий, чем платит за ребалансировку
-[@fan2023strategic; @urusov2025dynamic].
+Fan et al. (2023) ; Urusov et al. (2025).
 
 ## 2. Formal description
 **Состояние.** На каждом шаге стратегия получает `UniswapV3LPGlobalState`
@@ -49,11 +49,11 @@
 
 **Целевая функция.** Максимизировать чистый PnL:
 `Net PnL = комиссии − газ − проскальзывание + Δ стоимости инвентаря`.
-Декомпозиция следует подходу [@urusov2025dynamic], где отдельно
+Декомпозиция следует подходу Urusov et al. (2025), где отдельно
 учитываются fee income, costs и изменение капитала.
 
 **Важно:** это **threshold-reset** (событийная стратегия), а не time-reset,
-как определено в [@urusov2025dynamic]. Сброс происходит при выходе цены
+как определено в Urusov et al. (2025). Сброс происходит при выходе цены
 за диапазон, а не по истечении интервала времени. Длительность эпохи
 между двумя reset-ами — случайная величина, определяемая траекторией цены.
 
@@ -93,7 +93,7 @@
 при выходе цены за его пределы. Такой подход позволяет увеличить время
 в диапазоне и захват комиссий за счёт затрат на сбросы.
 Методология оценки и параметры стратегии опираются на исследования
-[@fan2023strategic] и [@urusov2025dynamic].
+Fan et al. (2023) и Urusov et al. (2025).
 
 **Техническая деталь.** В оригинальной `TauResetStrategy` из fractal-defi
 параметр `pool_fee_rate` не передаётся явно, поэтому используется
@@ -104,7 +104,7 @@
 ---
 
 ## 5. Calibration
-**Сетка `τ`.** Взята из [@urusov2025dynamic], где тестируются
+**Сетка `τ`.** Взята из Urusov et al. (2025), где тестируются
 `τ ∈ {0, 1, 2, 5, 10, 20, 40, 100}`. В нашем проекте используем
 подмножество `{1, 2, 5, 10, 20, 50, 100}`, покрывающее режимы от очень
 узкого до очень широкого диапазона. Статья показывает, что оптимум
@@ -147,8 +147,8 @@
 
 ## 7. Backtest implementation
 Стратегия реализована на основе `TauResetStrategy` из библиотеки
-fractal-defi [@fractaldefi], которая следует алгоритму из
-[@fan2023strategic]. Для корректной ставки комиссии создан подкласс `PoolFeeTauResetStrategy`.
+fractal-defi fractal-defi, которая следует алгоритму из
+Fan et al. (2023). Для корректной ставки комиссии создан подкласс `PoolFeeTauResetStrategy`.
 
 **Данные:** `UniswapV3EthereumPoolHourDataLoader` (pool state) +
 Binance ETHUSDT 1m (price, агрегируется до часа).
@@ -187,7 +187,7 @@ python scripts/run_backtest.py --strategy passive_v3 --tau 20 \
 In-sample (2024-01-01 — 2024-06-30): tau-reset TAU=20 дал +66.65% (Sharpe 2.80) против +9.36% у passive V3 (Sharpe 1.45). Преимущество было, но не подтвердилось на OOS.
 
 ## 9. Metrics and plots
-Метрики (по [@urusov2025dynamic]):
+Метрики (по Urusov et al. (2025)):
 
 - accumulated return,
 - CAGR,
@@ -207,10 +207,10 @@ In-sample (2024-01-01 — 2024-06-30): tau-reset TAU=20 дал +66.65% (Sharpe 2
 ## 10. References
 См. `docs/references.bib`. Ключевые источники:
 
-- Fan et al. (2023), *Strategic Liquidity Provision in Uniswap V3* (AFT 2023).
-- Urusov et al. (2025), *Dynamic Liquidity Provision in Decentralized Markets* (arXiv:2505.15338).
-- Uniswap V3 whitepaper.
-- `fractal-defi` library.
+- Fan et al. (2023), *Strategic Liquidity Provision in Uniswap V3* ([AFT 2023](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2023.25)).
+- Urusov et al. (2025), *Dynamic Liquidity Provision in Decentralized Markets* ([arXiv:2505.15338](https://arxiv.org/abs/2505.15338)).
+- [Uniswap V3 whitepaper](https://app.uniswap.org/whitepaper-v3.pdf).
+- [`fractal-defi`](https://github.com/Logarithm-Labs/fractal-defi) library.
 - The Graph Uniswap V3 subgraph, Binance Spot API.
 
 ## 11. Extra: PR to fractal-defi
@@ -233,4 +233,4 @@ In-sample (2024-01-01 — 2024-06-30): tau-reset TAU=20 дал +66.65% (Sharpe 2
 - **Расширение периода до 2023–2025.** 2024 год покрывает рост и боковик, но не включает медвежий рынок. Двух-трёхлетний период позволит проверить устойчивость вывода в разных циклах.
 - **Добавление buy & hold и Uniswap V2-style LP.** Сейчас baseline — только пассивная V3. Buy & hold даст точку сравнения «без LP», а V2-style LP — «полная ликвидность без concentrated-range management».
 - **PR в `fractal-defi`.** Мы создали `PoolFeeTauResetStrategy` — подкласс `TauResetStrategy` с явной передачей `pool_fee_rate`. Это можно предложить как улучшение: добавить `pool_fee_rate` в `TauResetParams`, чтобы не приходилось создавать подкласс. Потенциально закрывает пункт 11 задания.
-- **Модификации tau-reset.** В статье [@urusov2025dynamic] тестируются расширения `τ + η-reset`, `τ + η up-reset`, `τ + η down-reset` с защитными бакетами. Их реализация и сравнение с базовым tau-reset — естественное продолжение.
+- **Модификации tau-reset.** В статье Urusov et al. (2025) тестируются расширения `τ + η-reset`, `τ + η up-reset`, `τ + η down-reset` с защитными бакетами. Их реализация и сравнение с базовым tau-reset — естественное продолжение.

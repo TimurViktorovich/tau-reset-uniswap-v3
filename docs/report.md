@@ -123,6 +123,12 @@ turnover. Gas и slippage в текущем прогоне равны нулю.
 `TAU=20`. Он выбран как калибровочный кандидат **до** просмотра
 out-of-sample данных.
 
+![In-sample Sharpe vs TAU](figures/tau_sweep_sharpe.png)
+
+*Рис. 1. Зависимость Sharpe ratio от `TAU` на in-sample периоде (H1 2024).
+Очень узкие диапазоны (`TAU=1, 2`) дают отрицательный Sharpe, зона
+`TAU=10–20` — оптимальна.*
+
 ### 5.2 Out-of-sample (2024-07-01 — 2025-01-01)
 
 | Стратегия | Return | CAGR | Sharpe | Max DD | fees_paid | Reset |
@@ -134,6 +140,12 @@ out-of-sample данных.
 out-of-sample: tau-reset потерял 1.69%, пассивная V3 заработала
 20.08%. Зарегистрированные execution swap fees на 293 сбросах составили
 $14,360; дополнительные gas и slippage в этой конфигурации не моделировались.
+
+![Equity curve: Tau-reset (TAU=20), OOS](figures/equity_oos_Tau-reset_TAU=20.png)
+
+*Рис. 2. Equity curve для tau-reset (`TAU=20`) на out-of-sample периоде.
+Стратегия колеблется около $100k и к концу периода падает до ~$98k,
+в то время как passive V3 даёт +20.08% (см. таблицу 5.2).*
 
 ### 5.3 Полный год (описательно)
 
@@ -156,6 +168,9 @@ Passive V3 за полный год:
 параметром: он не был выбран по in-sample и виден только после
 просмотра полного года. Корректный out-of-sample вывод основан на
 `TAU=20`, выбранном до OOS.
+
+Дополнительные графики (equity curve in-sample, drawdown для обеих
+стратегий) доступны в `results/figures/`.
 
 ## 6. Обсуждение и ограничения
 

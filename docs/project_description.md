@@ -197,12 +197,12 @@ In-sample (2024-01-01 — 2024-06-30): tau-reset TAU=20 дал +66.65% (Sharpe 2
 
 Полный набор — в `StrategyResult.get_default_metrics()`.
 
-Графики (TBD):
+**Графики:**
 
-- Equity curves (tau-reset vs passive V3) для in-sample и OOS.
-- Drawdown curves.
-- Зависимость return / Sharpe от TAU (sweep plot).
-- Распределение длительности эпох между сбросами.
+- In-sample Sharpe vs `TAU` — `results/figures/tau_sweep_sharpe.png` (см. Рис. 1 в `report.pdf`).
+- Equity curves (tau-reset vs passive V3) для OOS — `results/figures/equity_oos_*.png`.
+- Drawdown curves для OOS — `results/figures/drawdown_oos_*.png`.
+- Все графики сохранены в `results/figures/` и вставлены в `docs/report.md`.
 
 ## 10. References
 См. `docs/references.bib`. Ключевые источники:
@@ -234,4 +234,3 @@ In-sample (2024-01-01 — 2024-06-30): tau-reset TAU=20 дал +66.65% (Sharpe 2
 - **Добавление buy & hold и Uniswap V2-style LP.** Сейчас baseline — только пассивная V3. Buy & hold даст точку сравнения «без LP», а V2-style LP — «полная ликвидность без concentrated-range management».
 - **PR в `fractal-defi`.** Мы создали `PoolFeeTauResetStrategy` — подкласс `TauResetStrategy` с явной передачей `pool_fee_rate`. Это можно предложить как улучшение: добавить `pool_fee_rate` в `TauResetParams`, чтобы не приходилось создавать подкласс. Потенциально закрывает пункт 11 задания.
 - **Модификации tau-reset.** В статье [@urusov2025dynamic] тестируются расширения `τ + η-reset`, `τ + η up-reset`, `τ + η down-reset` с защитными бакетами. Их реализация и сравнение с базовым tau-reset — естественное продолжение.
-- **Графики и визуализация.** Equity curves, drawdown curves, зависимость Sharpe от TAU — для финального отчёта и презентации.

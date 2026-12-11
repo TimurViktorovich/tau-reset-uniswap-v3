@@ -3,14 +3,12 @@
 ## Status and documentation
 
 - **Whitepaper source:** [`docs/report.md`](docs/report.md)
-- **Final PDF target:** [`docs/report.pdf`](docs/report.pdf) *(not generated yet)*
+- **Final PDF target:** [`docs/report.pdf`](docs/report.pdf) 
 - **Full project description:** [`docs/project_description.md`](docs/project_description.md)
 - **Article summary:** [`docs/notes/urusov2025_summary.md`](docs/notes/urusov2025_summary.md)
-- **Assignment brief:** [`docs/project_blockchain.pdf`](docs/project_blockchain.pdf)
+- **Figures:** [`results/figures/`](results/figures/) — equity curves, drawdown, sweep plot.
 - **LLM transcript:** [`docs/llm_transcript.md`](docs/llm_transcript.md)
 
-The report is currently maintained as Markdown. The PDF link is kept as the
-intended final deliverable and will become valid after the report is compiled.
 
 ## What this is
 Backtest of a tau-reset liquidity provision strategy on the ETH/USDC 0.05%
@@ -31,13 +29,13 @@ market regime. See [`docs/report.md`](docs/report.md) for details.
 ```bash
 make install   # install dependencies (fractal-defi, pandas, pyarrow, ...)
 make data START=2024-01-01 END=2025-01-01
-make backtest START=2024-01-01 END=2025-01-01
-make figures   # reports current figure-generator status
+make backtest START=2024-01-01 END=2025-01-01  # full TAU sweep (8 runs, ~5–10 min)
+make figures   # generate plots (equity, drawdown, sweep)
 ```
 
 The backtest requires `THE_GRAPH_API_KEY` for the Uniswap V3 pool loader.
 
-For a single run:
+For a single run (faster):
 
 ```bash
 python scripts/run_backtest.py --strategy tau_reset --tau 20 \
@@ -47,27 +45,40 @@ python scripts/run_backtest.py --strategy passive_v3 --tau 20 \
 ```
 ## Structure
 
+Tracked in the repository:
+
 ```text
-├── scripts/              entry points (download_data.py, run_backtest.py)
-├── configs/              experiment parameters (YAML)
-├── results/              generated artifacts (gitignored)
+tau-reset-uniswap-v3/
+├── README.md
+├── pyproject.toml
+├── .gitignore
+├── Makefile
+├── scripts/
+│ ├── download_data.py
+│ ├── run_backtest.py
+│ └── generate_figures.py
+├── data/
+│ └── README.md # data sources and limitations
 ├── docs/
-│   ├── report.md         short whitepaper source (4–5 content pages)
-│   ├── project_description.md
-│   │                      full requirements and reproducibility description
-│   ├── notes/
-│   │   └── urusov2025_summary.md
-│   │                      detailed summary of the tau-reset paper
-│   ├── report.pdf        final PDF target (not generated yet)
-│   ├── project_blockchain.pdf assignment brief
-│   ├── references.bib    bibliography
-│   └── llm_transcript.md LLM usage log
-└── data/
-    ├── README.md         data sources and limitations
-    ├── raw/              downloaded data (gitignored)
-    └── processed/        cleaned data (gitignored)
+│ ├── report.md # whitepaper source (4–5 pages)
+│ ├── report.pdf # compiled PDF
+│ ├── project_description.md
+│ ├── references.bib
+│ ├── llm_transcript.md
+│ └── notes/
+│ └── urusov2025_summary.md
+└── results/
+├── tables/ # summary tables (in-sample, OOS, sweep)
+└── figures/ # equity curves, drawdown, sweep plot
+
+
+Generated at runtime (gitignored):
+
+data/raw/ # raw downloads
+data/processed/ # cleaned parquet files
+results/runs/ # per-run result.csv and metrics.json
     
-```
+```text
 
 ## Data
 

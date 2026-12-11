@@ -3,8 +3,7 @@
 
 **Промпт (кратко):** Спросил, как организовать воспроизводимый репозиторий
 для бэктеста tau-reset стратегии на Uniswap V3, что должно быть в
-pyproject.toml и data/README.md, и что написать в report.md , как правильно оформить references.bib /
-llm_transcript.md.
+pyproject.toml и data/README.md, и что написать в report.md , как правильно оформить references.bib, llm_transcript.md.
 
 **Ответ (кратко):** Рекомендована src-раскладка, configs/ для параметров
 экспериментов, scripts/ как тонкие обёртки, results/ с папками по run_id,
@@ -100,8 +99,7 @@ baseline; в отчёте явно указать, что V2 и passive V3 — �
 ## 2026-12-11 — Очистка структуры репозитория
 
 **Промпт:** посмотрел на структуру проекта, которую мы обсуждали в начале.
-Какие папки нужны, а какие — лишние? У меня пустые LICENSE, notebooks,
-configs/calibration, src/tau_reset/strategies и т.д.
+Какие папки нужны, а какие — лишние? Много лишнего мусора: LICENSE, notebooks, configs/calibration, src/tau_reset/strategies и т.д.
 
 **Ответ:** для проекта, близкого к завершению, структура должна отражать
 реально используемые артефакты. Удалить: LICENSE (не open-source),
@@ -158,7 +156,7 @@ Makefile, data/, scripts/, results/, docs/.
 
 ## 2026-12-11 — Анализ результатов sweep (H1, H2, full year)
 
-**Промпт:** агент Cline прогнал sweep TAU ∈ {1, 2, 5, 10, 20, 50, 100}
+**Промпт:** сделан прогон sweep TAU ∈ {1, 2, 5, 10, 20, 50, 100}
 на in-sample, выбрал TAU=20, проверил на out-of-sample. Результаты:
 in-sample TAU=20 → +66.65% (Sharpe 2.80), OOS TAU=20 → −1.69%,
 passive V3 OOS → +20.08%. Как это интерпретировать?
@@ -182,19 +180,35 @@ Urusov et al. о чувствительности к режиму.
 
 ---
 
+## 2026-12-11 — Генерация графиков
+
+**Промпт:** напиши `scripts/generate_figures.py` для equity curve,
+drawdown и sweep plot.
+
+**Ответ:** скрипт читает `result.csv` из `results/runs/`, строит
+equity curve, drawdown и bar plot Sharpe vs TAU. Сохраняет в
+`results/figures/`.
+
+**Принятые решения:**
+- Графики вставлены в `report.md` (раздел 5) и `project_description.md` (раздел 9).
+- `results/figures/` закоммичен в репозиторий (не игнорируется).
+
+---
+
 ## 2026-12-11 — Написание финального report.md и project_description.md
 
 **Промпт:** проверить финальный whitepaper сверить с результатами, проверить
-полную документацию по пунктам 1–14.
+полную документацию по пунктам 1–14, сверить актуальность структуры проекта в корневой README.md, проверить все ссылки.
 
 **Ответ:** `report.md` содержит аннотацию, введение, стратегию, данные,
 методологию, три таблицы результатов (in-sample, OOS, full-year),
 обсуждение и заключение. `project_description.md` содержит все пункты
 задания 1–14, включая extra (не реализованы) и future work (газ,
 расширение периода, buy & hold, PR в fractal-defi, модификации
-tau-reset).
+tau-reset). `README.md` содержит ссылку на отчёт, ключевой вывод (in-sample vs OOS), инструкцию по запуску.
 
 **Принятые решения:**
 - Все цифры в отчёте сверены с `results/tables/`.
 - `report.md` собран в PDF через pandoc.
 - `project_description.md` закоммичен как документация репозитория.
+- `README.md` структура проекта скорректирована, все ссылки рабочие

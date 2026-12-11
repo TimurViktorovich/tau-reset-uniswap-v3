@@ -1,5 +1,5 @@
 
-**Репозиторий:** [https://github.com/ваш-username/tau-reset-uniswap-v3](https://github.com/ваш-username/tau-reset-uniswap-v3)
+**Репозиторий:** [https://github.com/TimurViktorovich/tau-reset-uniswap-v3](https://github.com/TimurViktorovich/tau-reset-uniswap-v3)
 
 
 # Управление ликвидностью Uniswap V3 с tau-сбросом: исследование бэктеста
@@ -123,7 +123,13 @@ turnover. Gas и slippage в текущем прогоне равны нулю.
 `TAU=20`. Он выбран как калибровочный кандидат **до** просмотра
 out-of-sample данных.
 
-![In-sample Sharpe vs TAU](figures/tau_sweep_sharpe.png)
+```{=latex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{tau_sweep_sharpe.png}
+\caption{Зависимость Sharpe ratio от \texttt{TAU} на in-sample периоде (H1 2024). Очень узкие диапазоны (\texttt{TAU}=1, 2) дают отрицательный Sharpe, зона \texttt{TAU}=10--20 — оптимальна.}
+\end{figure}
+```
 
 *Рис. 1. Зависимость Sharpe ratio от `TAU` на in-sample периоде (H1 2024).
 Очень узкие диапазоны (`TAU=1, 2`) дают отрицательный Sharpe, зона
@@ -141,7 +147,13 @@ out-of-sample: tau-reset потерял 1.69%, пассивная V3 зараб�
 20.08%. Зарегистрированные execution swap fees на 293 сбросах составили
 $14,360; дополнительные gas и slippage в этой конфигурации не моделировались.
 
-![Equity curve: Tau-reset (TAU=20), OOS](figures/equity_oos_Tau-reset_TAU=20.png)
+```{=latex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{equity_oos_Tau-reset_TAU=20.png}
+\caption{Equity curve для tau-reset (\texttt{TAU}=20) на out-of-sample периоде. Стратегия колеблется около \$100k и к концу периода падает до примерно \$98k, в то время как passive V3 даёт +20.08\%.}
+\end{figure}
+```
 
 *Рис. 2. Equity curve для tau-reset (`TAU=20`) на out-of-sample периоде.
 Стратегия колеблется около $100k и к концу периода падает до ~$98k,
@@ -169,8 +181,12 @@ Passive V3 за полный год:
 просмотра полного года. Корректный out-of-sample вывод основан на
 `TAU=20`, выбранном до OOS.
 
-Дополнительные графики (equity curve in-sample, drawdown для обеих
-стратегий) доступны в `results/figures/`.
+Дополнительные графики доступны в репозитории:
+
+- in-sample equity: [`results/figures/equity_is_Tau-reset_TAU=20.png`](../results/figures/equity_is_Tau-reset_TAU=20.png);
+- in-sample drawdown: [`results/figures/drawdown_is_Tau-reset_TAU=20.png`](../results/figures/drawdown_is_Tau-reset_TAU=20.png);
+- OOS drawdown tau-reset: [`results/figures/drawdown_oos_Tau-reset_TAU=20.png`](../results/figures/drawdown_oos_Tau-reset_TAU=20.png);
+- OOS drawdown passive V3: [`results/figures/drawdown_oos_Passive_V3_TAU=20.png`](../results/figures/drawdown_oos_Passive_V3_TAU=20.png).
 
 ## 6. Обсуждение и ограничения
 
@@ -227,9 +243,9 @@ out-of-sample периоде (боковик и высокая волатиль�
 расширение периода и добавление buy & hold baseline.
 
 
-## Литература
-<!-- Список литературы подставляется при сборке PDF из references.bib. -->
-
-## Приложение: исходный код
+## Репозиторий и исходный код
 Полный код, данные и инструкция по воспроизведению доступны в репозитории:
-[https://github.com/ваш-username/tau-reset-uniswap-v3](https://github.com/ваш-username/tau-reset-uniswap-v3)
+[https://github.com/TimurViktorovich/tau-reset-uniswap-v3](https://github.com/TimurViktorovich/tau-reset-uniswap-v3)
+
+## Литература
+<!-- Библиография автоматически вставляется после этого раздела при сборке PDF. -->

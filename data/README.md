@@ -6,7 +6,8 @@ This project needs ETH/USDC price data to backtest a tau-reset LP strategy.
 Two sources are used:
 
 1. **Uniswap V3 subgraph (The Graph)** — on-chain pool state (tvl, volume, fees, liquidity).
-   Accessed via `fractal.loaders.UniswapV3EthereumPoolMinuteDataLoader`.
+   Accessed via `fractal.loaders.UniswapV3EthereumPoolHourDataLoader` (hourly resolution;
+   the minute loader returns daily aggregates, see Limitation below).
 2. **Binance public REST API** — ETH/USDT OHLCV (price series, 1-minute resolution).
 
 The strategy needs both: price (minute-level) for range crossing and reset decisions,
@@ -71,9 +72,9 @@ limitation is documented in the report (Section 3).
 2. Saves to `data/processed/ethusdt_1m.parquet`.
 3. Logs the exact date range and row count.
 
-Usage:
+Usage (full backtest period used in the report):
 
-    python scripts/download_data.py --start 2024-01-01 --end 2024-02-01
+    python scripts/download_data.py --start 2024-01-01 --end 2025-01-01
 
 Note: Binance may geo-block some regions (HTTP 451).
 If that happens, use a different source or document the gap.

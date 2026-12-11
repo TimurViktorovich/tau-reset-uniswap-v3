@@ -34,8 +34,7 @@ backtest:
 
 # ---------- figures ----------
 figures:
-	@echo "No figure generator is included yet. Use results/tables/ and docs/report.md."
-
+	python scripts/generate_figures.py
 # ---------- tests ----------
 test:
 	pytest tests/

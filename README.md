@@ -54,22 +54,24 @@ tau-reset-uniswap-v3/
 ├── .gitignore
 ├── Makefile
 ├── scripts/
-│ ├── download_data.py
-│ ├── run_backtest.py
-│ └── generate_figures.py
+│   ├── download_data.py
+│   ├── run_backtest.py
+│   └── generate_figures.py
 ├── data/
-│ └── README.md # data sources and limitations
+│   └── README.md
 ├── docs/
-│ ├── report.md # whitepaper source (4–5 pages)
-│ ├── report.pdf # compiled PDF
-│ ├── project_description.md
-│ ├── references.bib
-│ ├── llm_transcript.md
-│ └── notes/
-│ └── urusov2025_summary.md
+│   ├── report.md
+│   ├── report.pdf
+│   ├── project_description.md
+│   ├── references.bib
+│   ├── llm_transcript.md
+│   └── notes/
+│       └── urusov2025_summary.md
 └── results/
-├── tables/ # summary tables (in-sample, OOS, sweep)
-└── figures/ # equity curves, drawdown, sweep plot
+    ├── tables/
+    └── figures/
+
+```
 
 
 Generated at runtime (gitignored):
@@ -78,7 +80,6 @@ data/raw/ # raw downloads
 data/processed/ # cleaned parquet files
 results/runs/ # per-run result.csv and metrics.json
     
-```text
 
 ## Data
 

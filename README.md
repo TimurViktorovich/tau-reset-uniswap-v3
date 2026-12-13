@@ -8,6 +8,7 @@
 - **Article summary:** [`docs/notes/urusov2025_summary.md`](docs/notes/urusov2025_summary.md)
 - **Figures:** [`results/figures/`](results/figures/) — equity curves, drawdown, sweep plot.
 - **LLM transcript:** [`docs/llm_transcript.md`](docs/llm_transcript.md)
+- **Upstream contribution:** [PR #175](https://github.com/Logarithm-Labs/fractal-defi/pull/175) to `fractal-defi` (adds `pool_fee_rate` to `TauResetParams`).
 
 
 ## What this is

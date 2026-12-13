@@ -213,8 +213,14 @@ In-sample (2024-01-01 — 2024-06-30): tau-reset TAU=20 дал +66.65% (Sharpe 2
 - [`fractal-defi`](https://github.com/Logarithm-Labs/fractal-defi) library.
 - The Graph Uniswap V3 subgraph, Binance Spot API.
 
-## 11. Extra: PR to fractal-defi
-Не реализовано. Потенциальный кандидат: PR, добавляющий параметр `pool_fee_rate` в `TauResetParams`, чтобы не приходилось создавать подкласс `PoolFeeTauResetStrategy` для пулов с комиссией ≠ 0.30%. Это исправление уже реализовано локально и может быть предложено как улучшение библиотеки.
+## 11. Extra +1: PR to fractal-defi
+
+**Реализовано.** Отправлен Pull Request в библиотеку `fractal-defi`:
+[#175 Add pool_fee_rate parameter to TauResetParams](https://github.com/Logarithm-Labs/fractal-defi/pull/175).
+
+**Суть исправления.** В оригинальной `TauResetStrategy` параметр `pool_fee_rate` не передавался в `UniswapV3LPConfig`, из-за чего использовался дефолт библиотеки `0.003` (0.30%). Для пула ETH/USDC с комиссией 0.05% это завышало издержки на свопах в 6 раз. В PR добавлен необязательный параметр `pool_fee_rate` в `TauResetParams` (со значением по умолчанию `0.003` для обратной совместимости) и его передача в конфигурацию пула.
+
+**Статус:** PR создан и находится на рассмотрении у мейнтейнера.
 
 ## 12. Extra: core library contribution
 Не реализовано.
